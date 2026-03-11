@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Areeb 🎉</title>
+    <meta name="description" content="A magical birthday surprise for Areeb – made with love 💙" />
+    <link rel="stylesheet" href="static/css/style.css" />
+    <!-- Preconnect fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+
+<body>
+
+    <!-- ═══════════ GLOBAL LAYERS ═══════════ -->
+
+    <!-- Stars background -->
+    <div class="stars-bg" aria-hidden="true"></div>
+
+    <!-- Fairy lights bar (Scene 3+) -->
+    <div id="fairy-lights-bar" aria-hidden="true">
+        <div class="fairy-wire"></div>
+    </div>
+
+    <!-- Birthday banner (Scene 4+) -->
+    <div id="banner-wrap" aria-hidden="true">
+        <span id="banner-text">🎉 Happy Birthday Areeb 🎉</span>
+    </div>
+
+    <!-- Background music -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="static/music/birthday.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- Galaxy canvas (Scene 6) -->
+    <canvas id="galaxy-canvas" aria-hidden="true"></canvas>
+
+
+    <!-- ═══════════════════════════════════════
+     SCENE 1 – MIDNIGHT COUNTDOWN
+═══════════════════════════════════════ -->
+    <section id="scene-1" class="scene" aria-label="Countdown scene">
+        <div id="clock-wrap" style="text-align:center;">
+            <p id="clock-label">✦ Midnight Approaching ✦</p>
+            <div id="clock-display">11:59:45</div>
+            <p class="subtitle mt-16" style="font-size:0.9rem; letter-spacing:0.2em; color:#64748b;">
+                Something magical is about to happen...
+            </p>
+        </div>
+
+        <div id="midnight-msg" class="glass-box">
+            <p class="title-glow">It's Your Special Day 🎉</p>
+            <p class="subtitle mt-16" style="font-size:1.4rem; color:#a78bfa;">
+                Yeyeyeyye! 🥳
+            </p>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+     SCENE 2 – SPECIAL MESSAGE
+═══════════════════════════════════════ -->
+    <section id="scene-2" class="scene" aria-label="Special message scene">
+        <div class="glass-box">
+            <p class="title-glow" style="font-size:clamp(1.4rem,4vw,2.2rem);">
+                To make you feel special,<br />I made something special for you 💙
+            </p>
+            <p class="subtitle mt-24" style="font-size:1.1rem; color:#e2e8f0;">
+                Do you want to see what I made for you?
+            </p>
+            <div class="button-row mt-32">
+                <button id="btn-yes" class="btn btn-yes">YES 💙</button>
+                <button id="btn-no" class="btn btn-no">NO ❌</button>
+            </div>
+        </div>
+    </section>
+|
+|
+|    <!-- ═══════════════════════════════════════
+|     SCENE 2.5 – NO RESPONSE (REDIRECT)
+|═══════════════════════════════════════ -->
+|    <section id="scene-no-response" class="scene" aria-label="No response scene">
+|        <div class="glass-box">
+|            <p class="title-glow" style="font-size:clamp(1.4rem,4vw,2.2rem);">
+|                You will have to see it 😌
+|            </p>
+|            <div class="button-row mt-32">
+|                <button id="btn-no-yes" class="btn btn-yes">YES 💙</button>
+|            </div>
+|        </div>
+|    </section>
+
+
+    <!-- ═══════════════════════════════════════
+     SCENE 3 – LIGHTS ON
+═══════════════════════════════════════ -->
+    <section id="scene-3" class="scene" aria-label="Lights on scene">
+        <div class="glass-box">
+            <p class="title-glow" style="font-size:clamp(1.4rem,4vw,2.2rem);">
+                Have a look boy what I made 😎
+            </p>
+            <p class="subtitle mt-16">
+                Let's set the mood for your special night...
+            </p>
+            <div class="button-row mt-32" style="flex-direction:column; align-items:center; gap:16px;">
+                <button id="btn-lights" class="btn btn-gold">Lights On ✨</button>
+                <button id="btn-music" class="btn btn-primary btn-hidden">Play Music 🎵</button>
+                <button id="btn-decorate" class="btn btn-green btn-hidden">Decorate 🎀</button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+     SCENE 4 – DECORATION
+═══════════════════════════════════════ -->
+    <section id="scene-4" class="scene" aria-label="Decoration scene">
+        <div class="glass-box">
+            <p class="title-glow" style="font-size:clamp(1.4rem,4vw,2rem);">
+                The party is getting started! 🎊
+            </p>
+            <p class="subtitle mt-16">Every decoration is just for you, Areeb 💙</p>
+
+            <div class="button-row mt-32" style="flex-direction:column; align-items:center; gap:16px;">
+                <button id="btn-balloons" class="btn btn-primary btn-hidden">Fly The Balloons 🎈</button>
+                <button id="btn-cake-scene" class="btn btn-gold btn-hidden">Let's Cut The Cake Buddy 🎂</button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+     SCENE 5 – CAKE ANIMATION
+═══════════════════════════════════════ -->
+    <section id="scene-5" class="scene" aria-label="Cake scene">
+        <div class="glass-box" style="min-width: min(90vw, 420px);">
+            <p class="title-glow" style="font-size:clamp(1.3rem,3.5vw,2rem);">
+                Your Birthday Cake 🎂
+            </p>
+
+            <!-- Animated cake built with HTML/CSS -->
+            <div id="cake-container" aria-label="Animated birthday cake">
+                <!-- Candle & Flame -->
+                <div id="cake-candle-wrap" class="cake-layer">
+                    <div id="cake-flame" class="cake-flame"></div>
+                    <div class="cake-candle"></div>
+                </div>
+                <!-- Top cream -->
+                <div id="cake-cream-mid" class="cake-layer cake-cream-mid"></div>
+                <!-- Middle tier -->
+                <div id="cake-middle" class="cake-layer cake-middle"></div>
+                <!-- Bottom cream -->
+                <div id="cake-cream" class="cake-layer cake-cream"></div>
+                <!-- Base tier -->
+                <div id="cake-base" class="cake-layer cake-base"></div>
+            </div>
+
+            <p id="make-wish-text" class="hidden mt-16">Make a Wish ✨</p>
+
+            <div class="mt-24">
+                <button id="btn-blow" class="btn btn-primary btn-hidden">Blow the Candle 💨</button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+     SCENE 6 – WISHES (GALAXY)
+═══════════════════════════════════════ -->
+    <section id="scene-6" class="scene" aria-label="Birthday wishes scene">
+        <div class="wishes-content">
+            <h1 class="happy-birthday-text">Happy Birthday Areeb 💙</h1>
+
+            <div class="wishes-msg mt-24">
+                <p>
+                    Hey Areeb, I know words can barely capture how much our friendship means to me,
+                    but I'm going to try anyway because you deserve everything. 💙
+                </p>
+                <br />
+                <p>
+                    From all the late-night talks to the moments that made no sense but had us
+                    laughing anyway you've been there through it all. You're not just a friend,
+                    you're a whole vibe, a whole era, and honestly one of the best things that
+                    ever happened to me. 🌟
+                </p>
+                <br />
+                <p>
+                    On this day, I want you to know you are seen, you are loved, and you are
+                    celebrated not just today, but every single day. May this year bring you
+                    everything your heart desires and then some. 🎉
+                </p>
+                <br />
+                <p style="color:#a78bfa; font-weight:600;">
+                    Happy Birthday, brother. Here's to forever. 💙🥂
+                </p>
+            </div>
+
+            <div class="button-row mt-32" style="justify-content:center;">
+                <button id="btn-memories" class="btn btn-primary">See Our Beautiful Memories 📸</button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+     SCENE 7 – MEMORIES GRID
+═══════════════════════════════════════ -->
+    <section id="scene-7" class="scene" aria-label="Memories scene">
+        <div style="text-align:center; width:100%; max-width:760px; padding: 0 16px;">
+            <h2 class="title-glow" style="font-size:clamp(1.5rem,4vw,2.5rem); margin-bottom:24px;">
+                Our Beautiful Memories 💞
+            </h2>
+
+            <div class="memories-grid" aria-label="Photo grid">
+                <div class="memory-card">
+                    <img src="/static/images/memory1.jpeg" alt="Memory 1" loading="lazy" />
+                </div>
+                <div class="memory-card">
+                    <img src="/static/images/memory2.jpeg" alt="Memory 2" loading="lazy" />
+                </div>
+                <div class="memory-card">
+                    <img src="/static/images/memory3.jpeg" alt="Memory 3" loading="lazy" />
+                </div>
+                <div class="memory-card">
+                    <img src="/static/images/memory4.jpeg" alt="Memory 4" loading="lazy" />
+                </div>
+                <div class="memory-card">
+                    <img src="/static/images/memory5.jpeg" alt="Memory 5" loading="lazy" />
+                </div>
+                <div class="memory-card">
+                    <img src="/static/images/memory6.jpeg" alt="Memory 6" loading="lazy" />
+                </div>
+            </div>
+
+            <!-- Replay panel appears after 6s -->
+            <div id="replay-panel" class="glass-box hidden" style="margin-top:36px;">
+                <p class="subtitle" style="color:#e2e8f0; font-size:1.1rem;">
+                    Do you want to see everything again?
+                </p>
+                <div class="button-row mt-24">
+                    <button id="btn-replay-yes" class="btn btn-yes">YES 💙</button>
+                    <button id="btn-replay-no" class="btn btn-no">NO ❌</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+     FINAL MESSAGE
+═══════════════════════════════════════ -->
+    <section id="scene-final" class="scene" aria-label="Final message">
+        <div style="text-align:center; padding:20px;">
+            <p class="final-text">Best Friends Forever 💙</p>
+            <p class="final-text mt-16" style="font-size:clamp(1.4rem,5vw,2.8rem);">The End 🎉</p>
+            <p class="subtitle mt-24" style="color:#64748b;">
+                Thank you for being the most amazing friend. Made with 💙
+            </p>
+        </div>
+    </section>
+
+
+    <script src="static/js/main.js"></script>
+</body>
+
+</html>
